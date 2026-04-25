@@ -840,6 +840,16 @@
                 };
 
                 const createTarget = () => {
+                    if (!canvas) {
+                        return {
+                            x: 400,
+                            y: 300,
+                            size: 50,
+                            vx: 0,
+                            vy: 0,
+                            points: 100
+                        };
+                    }
                     const level = gameMode.value === 'campaign' ? currentLevel.value : 1;
                     const size = 40 + Math.random() * 40;
                     const x = 100 + Math.random() * (canvas.width - 200);
@@ -864,6 +874,10 @@
                 };
 
                 const gameLoop = () => {
+                    if (!canvas || !ctx) {
+                        animationId = requestAnimationFrame(gameLoop);
+                        return;
+                    }
                     if (!showPauseMenu.value && !showQuiz.value && !showGiftBox.value && !showGameOver.value) {
                         update();
                         render();
@@ -872,6 +886,7 @@
                 };
 
                 const update = () => {
+                    if (!canvas) return;
                     targets.forEach(target => {
                         target.x += target.vx;
                         target.y += target.vy;
@@ -900,6 +915,7 @@
                 };
 
                 const render = () => {
+                    if (!canvas || !ctx) return;
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
                     drawGrasslandBackground();
                     targets.forEach(target => drawTarget(target));
@@ -911,6 +927,7 @@
                 };
 
                 const drawGrasslandBackground = () => {
+                    if (!canvas || !ctx) return;
                     const skyGradient = ctx.createLinearGradient(0, 0, 0, canvas.height * 0.6);
                     skyGradient.addColorStop(0, '#87CEEB');
                     skyGradient.addColorStop(1, '#E0F6FF');
@@ -1017,6 +1034,7 @@
                 };
 
                 const drawAimLine = () => {
+                    if (!canvas || !ctx) return;
                     const playerX = canvas.width / 2;
                     const playerY = canvas.height - 50;
 
@@ -1057,12 +1075,14 @@
                 };
 
                 const handleMouseMove = (event) => {
+                    if (!canvas) return;
                     const rect = canvas.getBoundingClientRect();
                     mouseX = event.clientX - rect.left;
                     mouseY = event.clientY - rect.top;
                 };
 
                 const handleClick = (event) => {
+                    if (!canvas) return;
                     if (showPauseMenu.value || showQuiz.value || showGiftBox.value || showGameOver.value) {
                         return;
                     }
@@ -1081,6 +1101,7 @@
                 };
 
                 const shootArrow = () => {
+                    if (!canvas) return;
                     const playerX = canvas.width / 2;
                     const playerY = canvas.height - 50;
 
